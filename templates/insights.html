@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Summary Insights | Food Ordering Analytics</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f4f6f8; color: #222; min-height: 100vh; display: flex; flex-direction: column; }
+        header {
+            background: #141414;
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { font-size: 20px; font-weight: 700; color: #ff5252; text-decoration: none; }
+        nav { display: flex; align-items: center; gap: 22px; }
+        nav a { color: #d0d0d0; text-decoration: none; font-size: 15px; transition: color 0.2s; }
+        nav a:hover, nav a.active { color: #fff; }
+        .container { flex: 1; width: 100%; max-width: 1320px; margin: 28px auto; padding: 0 20px; }
+        .page-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+        .page-head h2 { font-size: 26px; color: #1a1a1a; }
+        .page-head p { color: #555; font-size: 14px; margin-top: 4px; }
+        .api-link {
+            background: #141414;
+            color: #fff;
+            padding: 8px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .api-link:hover { background: #2c2c2c; }
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .kpi-card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 18px 20px;
+            box-shadow: 0 1px 8px rgba(0, 0, 0, 0.06);
+            border-top: 3px solid #ff5252;
+        }
+        .kpi-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; color: #666; margin-bottom: 6px; }
+        .kpi-value { font-size: 25px; font-weight: 700; color: #141414; }
+        .kpi-sub { font-size: 12px; color: #777; margin-top: 4px; }
+        .note-box {
+            background: #fff8f0;
+            border-left: 4px solid #ff5252;
+            border-radius: 6px;
+            padding: 14px 18px;
+            margin-bottom: 24px;
+            font-size: 14px;
+            color: #444;
+            line-height: 1.5;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 1px 8px rgba(0, 0, 0, 0.06);
+        }
+        .card h3 { font-size: 17px; margin-bottom: 12px; color: #1a1a1a; }
+        table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #eee; }
+        th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.4px; color: #666; }
+        td.num, th.num { text-align: right; }
+        .bar-wrap { width: 100%; background: #f0f0f0; border-radius: 4px; height: 8px; overflow: hidden; margin-top: 4px; }
+        .bar { height: 100%; background: #ff5252; border-radius: 4px; }
+        .empty { background: #fff; padding: 32px; border-radius: 10px; text-align: center; color: #555; }
+        footer { background: #141414; color: #999; text-align: center; padding: 14px 20px; font-size: 13px; margin-top: 28px; }
+        @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="/" class="logo">FoodAnalytics.</a>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/story">Story</a>
+            <a href="/insights" class="active">Insights</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="page-head">
+            <div>
+                <h2>Dataset Summary &amp; Quantitative Insights</h2>
+                <p>Computed directly from <code>data/food_ordering_behavior_dataset.csv</code> using Python.</p>
+            </div>
+            <a href="/api/summary" class="api-link">View JSON API (/api/summary)</a>
+        </div>
+
+        {% if summary %}
+        {% set k = summary.kpis %}
+        <section class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-label">Total Orders</div>
+                <div class="kpi-value">{{ "{:,}".format(k.total_orders) }}</div>
+                <div class="kpi-sub">{{ k.total_columns }} columns &bull; {{ k.total_missing_values }} missing values</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Unique Customers</div>
+                <div class="kpi-value">{{ "{:,}".format(k.unique_users) }}</div>
+                <div class="kpi-sub">Ages {{ k.age_min }}&ndash;{{ k.age_max }} (avg {{ "%.1f"|format(k.avg_age) }})</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Total Revenue</div>
+                <div class="kpi-value">{{ k.total_revenue_formatted }}</div>
+                <div class="kpi-sub">Delivery fees: {{ k.total_delivery_fees_formatted }}</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Average Order Value</div>
+                <div class="kpi-value">{{ k.avg_order_value_formatted }}</div>
+                <div class="kpi-sub">Range: &#8377;{{ "%.0f"|format(k.order_value_min) }}&ndash;&#8377;{{ "%.0f"|format(k.order_value_max) }}</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Average Rating</div>
+                <div class="kpi-value">{{ "%.3f"|format(k.avg_rating) }} / 5</div>
+                <div class="kpi-sub">Avg delivery fee: {{ k.avg_delivery_fee_formatted }}</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Avg Time to Order</div>
+                <div class="kpi-value">{{ "%.2f"|format(k.avg_time_to_order) }} min</div>
+                <div class="kpi-sub">Repeat orders: {{ "%.2f"|format(k.repeat_order_pct) }}% &bull; Discounted: {{ "%.2f"|format(k.discount_applied_pct) }}%</div>
+            </div>
+        </section>
+
+        <div class="note-box">
+            <strong>Analytical Note:</strong> This academic/synthetic dataset is nearly uniformly distributed across categories
+            (e.g., each city and cuisine represents ~16.5%&ndash;16.9% of orders, each meal type and order window ~24.8%&ndash;25.2%,
+            and binary flags like weekday/weekend, repeat order, discount, and rainy weather split roughly 50/50).
+        </div>
+
+        <section class="grid">
+            {% for key, section in summary.breakdowns.items() %}
+            <div class="card">
+                <h3>{{ section.label }} Breakdown</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th class="num">Orders</th>
+                            <th class="num">Share</th>
+                            <th class="num">Revenue</th>
+                            <th class="num">Rating</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in section["items"] %}
+                        <tr>
+                            <td>
+                                {{ item.name }}
+                                <div class="bar-wrap"><div class="bar" style="width: {{ item.order_pct }}%;"></div></div>
+                            </td>
+                            <td class="num">{{ "{:,}".format(item.orders) }}</td>
+                            <td class="num">{{ "%.2f"|format(item.order_pct) }}%</td>
+                            <td class="num">{{ item.revenue_formatted }}</td>
+                            <td class="num">{{ "%.2f"|format(item.avg_rating) }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% endfor %}
+        </section>
+        {% else %}
+        <div class="empty">
+            <h3>Dataset file not found</h3>
+            <p>Place <code>food_ordering_behavior_dataset.csv</code> inside the <code>data/</code> folder and reload this page.</p>
+        </div>
+        {% endif %}
+    </main>
+
+    <footer>
+        Food Ordering Behaviour &amp; Consumer Trends &bull; Summary Analytics
+    </footer>
+</body>
+</html>
