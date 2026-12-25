@@ -4,6 +4,12 @@ A **Data Analytics with Tableau** capstone project (Skill Wallet) exploring **50
 
 ---
 
+## Demo Video
+
+- **Project Walkthrough (`video/Skill wallet.mp4`)**: [View / Download on GitHub](https://github.com/vanshpj23/food-ordering-behavior-analysis-tableau/blob/main/video/Skill%20wallet.mp4)
+
+---
+
 ## Live Tableau Public Views
 
 - **Interactive Dashboard (`Dashboard 1`)**: [View on Tableau Public](https://public.tableau.com/app/profile/vansh.jaisinghani/viz/FoodOrderingBehaviourandConsumerTrend/Dashboard1)
@@ -45,6 +51,8 @@ food-ordering-behavior-analysis-tableau/
 │   ├── dashboard.html                                  # Embedded Tableau Public Dashboard (responsive)
 │   ├── story.html                                      # Embedded Tableau Public 7-point Story (responsive)
 │   └── insights.html                                   # Live quantitative summary tables from CSV
+├── video/
+│   └── Skill wallet.mp4                                  # Project walkthrough / demo video (74.8 MB)
 ├── Food Ordering Behaviour and Consumer Trend.twbx     # Packaged Tableau workbook (13 sheets, Dashboard 1, Story 1)
 ├── Food Ordering Analytics Presentation.pptx           # Project presentation slides
 ├── Project_Report_Food_Ordering.docx                   # Full project report
@@ -130,6 +138,7 @@ Then open **http://127.0.0.1:5000** in your browser:
 
 ## Deliverables Included
 
+- Demo Walkthrough Video (`video/Skill wallet.mp4`)
 - Packaged Tableau Workbook (`.twbx`)
 - PowerPoint Presentation (`.pptx`)
 - Project Report (`.docx`)
