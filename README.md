@@ -53,9 +53,12 @@ food-ordering-behavior-analysis-tableau/
 │   └── insights.html                                   # Live quantitative summary tables from CSV
 ├── video/
 │   └── Skill wallet.mp4                                  # Project walkthrough / demo video (74.8 MB)
-├── Food Ordering Behaviour and Consumer Trend.twbx     # Packaged Tableau workbook (13 sheets, Dashboard 1, Story 1)
-├── Food Ordering Analytics Presentation.pptx           # Project presentation slides
-├── Project_Report_Food_Ordering.docx                   # Full project report
+├── tableau/
+│   └── Food Ordering Behaviour and Consumer Trend.twbx # Packaged Tableau workbook (13 sheets, Dashboard 1, Story 1)
+├── presentation/
+│   └── Food Ordering Analytics Presentation.pptx       # Project presentation slides
+├── docs/
+│   └── Project_Report_Food_Ordering.docx               # Full project report
 ├── requirements.txt                                    # Python dependencies (Flask)
 ├── .gitignore
 └── README.md
@@ -88,7 +91,7 @@ food-ordering-behavior-analysis-tableau/
 
 ## Tableau Workbook Contents
 
-**File:** `Food Ordering Behaviour and Consumer Trend.twbx`
+**File:** `tableau/Food Ordering Behaviour and Consumer Trend.twbx`
 
 - **Calculated Fields / Bins:** `Age (bin)`, `Time Taken To Order (bin)`
 - **Worksheets (13):**
@@ -139,9 +142,9 @@ Then open **http://127.0.0.1:5000** in your browser:
 ## Deliverables Included
 
 - Demo Walkthrough Video (`video/Skill wallet.mp4`)
-- Packaged Tableau Workbook (`.twbx`)
-- PowerPoint Presentation (`.pptx`)
-- Project Report (`.docx`)
+- Packaged Tableau Workbook (`tableau/Food Ordering Behaviour and Consumer Trend.twbx`)
+- PowerPoint Presentation (`presentation/Food Ordering Analytics Presentation.pptx`)
+- Project Report (`docs/Project_Report_Food_Ordering.docx`)
 - Raw Dataset (`data/food_ordering_behavior_dataset.csv`)
 - Python EDA Script (`analysis/eda_summary.py`)
 - Flask Web Application (`app.py`, `templates/`, `requirements.txt`)
